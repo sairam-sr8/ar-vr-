@@ -1,0 +1,74 @@
+═══════════════════════════════════════════════════════
+  🎮 TIMEWALK MUSEUM - QUICK START GUIDE 🎮
+═══════════════════════════════════════════════════════
+
+✅ INSTALLATION COMPLETE!
+
+Now run:
+  npm run dev
+
+This will:
+  → Start Vite dev server on http://localhost:8000
+  → Auto-open in browser
+  → Enable hot reload (auto-refresh on changes)
+
+═══════════════════════════════════════════════════════
+  🎯 CONTROLS
+═══════════════════════════════════════════════════════
+
+1. Click on game canvas → Enable 360° mouse look
+2. WASD / Arrow Keys → Move player
+3. Mouse Movement → Rotate camera (when mouse look active)
+4. ESC → Exit mouse look
+5. Click objects → Interact (dinosaurs, crystals)
+
+═══════════════════════════════════════════════════════
+  ✨ FEATURES
+═══════════════════════════════════════════════════════
+
+✅ Modular Architecture (GameManager, Systems)
+✅ Physics Engine (cannon-es) - Realistic movement
+✅ 360° Mouse Look - Full camera rotation
+✅ Pine Forest Environment - Your 3D forest model
+✅ 3D Dinosaur Models - Your GLB models
+✅ Interactions - Click dinosaurs for info
+✅ Knowledge Crystals - Collect 3 to complete level
+
+═══════════════════════════════════════════════════════
+  📁 FILE STRUCTURE
+═══════════════════════════════════════════════════════
+
+src/
+├── main.js              → Entry point
+├── core/
+│   └── GameManager.js   → Main controller
+└── systems/
+    ├── PlayerController.js  → Movement & mouse look
+    ├── PhysicsSystem.js    → Physics simulation
+    └── SceneManager.js     → Scene loading
+
+models/
+├── pine-forest/source/pine.glb  → Forest environment
+├── trex.glb                      → Dinosaur models
+├── triceratops.glb
+├── pterodactyl.glb
+├── brachiosaurus.glb
+└── velociraptor.glb
+
+═══════════════════════════════════════════════════════
+  🚀 TO START
+═══════════════════════════════════════════════════════
+
+Just run:
+  npm run dev
+
+Then:
+  1. Click "START" button
+  2. Click on dinosaur level
+  3. Click game canvas for mouse look
+  4. Use WASD to move
+  5. Explore the pine forest!
+  6. Click dinosaurs to learn about them
+  7. Collect 3 crystals
+
+═══════════════════════════════════════════════════════

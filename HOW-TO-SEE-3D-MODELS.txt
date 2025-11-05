@@ -1,0 +1,68 @@
+═══════════════════════════════════════════════════════════
+   🦖 HOW TO SEE YOUR 3D DINOSAUR MODELS 🦖
+═══════════════════════════════════════════════════════════
+
+Your 3D models are ready in the models/ folder:
+✅ trex.glb
+✅ triceratops.glb  
+✅ pterodactyl.glb
+✅ brachiosaurus.glb
+✅ velociraptor.glb
+
+═══════════════════════════════════════════════════════════
+STEP 1: START THE SERVER
+═══════════════════════════════════════════════════════════
+
+Option A (Easy):
+- Double-click: START-SERVER.bat
+- Keep the window open!
+
+Option B (Manual):
+- Open PowerShell in this folder
+- Type: python -m http.server 8000
+- Press Enter
+- Keep the window open!
+
+═══════════════════════════════════════════════════════════
+STEP 2: OPEN THE GAME
+═══════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT: DO NOT open index.html directly!
+
+✅ CORRECT:
+- Open browser
+- Go to: http://localhost:8000
+- OR: http://127.0.0.1:8000
+
+❌ WRONG:
+- Opening file:///C:/Users/asus/Desktop/ar%20game/index.html
+- This WON'T load 3D models!
+
+═══════════════════════════════════════════════════════════
+STEP 3: CHECK THE CONSOLE
+═══════════════════════════════════════════════════════════
+
+1. Press F12 to open Developer Tools
+2. Click "Console" tab
+3. Look for messages:
+   ✅ "GLTFLoader is READY!"
+   ✅ "Loaded trex model successfully!"
+   ✅ "Loaded triceratops model successfully!"
+   etc.
+
+4. Go to Dinosaur Age level
+5. You should see your 3D models walking around!
+
+═══════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════
+
+If you still see simple shapes:
+
+1. Make sure server is running (check terminal window)
+2. Make sure you're using http://localhost:8000
+3. Check console for errors (F12)
+4. Refresh the page (Ctrl+F5)
+
+═══════════════════════════════════════════════════════════
+

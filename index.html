@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeWalk Museum - The Awakening of Time</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-overlay">
+            <!-- Intro Screen -->
+            <div id="intro-screen">
+                <h1 class="museum-title">TIMEWALK MUSEUM</h1>
+                <p class="museum-subtitle">The Awakening of Time</p>
+                <button id="start-museum-btn" class="holographic-btn">START</button>
+            </div>
+
+            <!-- Entry Pass Screen -->
+            <div id="entry-pass-screen" class="hidden">
+                <div class="entry-pass">
+                    <h2>DIGITAL ENTRY PASS</h2>
+                    <div class="scan-animation">
+                        <div class="scan-line"></div>
+                        <p>Scanning...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Screen -->
+            <div id="map-screen" class="hidden">
+                <div class="holographic-map">
+                    <h2>CHOOSE YOUR PATH</h2>
+                    <div class="map-paths">
+                        <button class="map-path-btn" data-level="dinosaur">
+                            <span class="path-icon">🦖</span>
+                            <span class="path-name">Dinosaur Age</span>
+                            <span class="path-subtitle">The Unfathomed Era</span>
+                        </button>
+                        <button class="map-path-btn" data-level="stone">
+                            <span class="path-icon">🔥</span>
+                            <span class="path-name">Stone Age</span>
+                            <span class="path-subtitle">The Dawn of Humanity</span>
+                        </button>
+                        <button class="map-path-btn" data-level="medieval">
+                            <span class="path-icon">⚔️</span>
+                            <span class="path-name">Medieval Age</span>
+                            <span class="path-subtitle">The Age of Valor</span>
+                        </button>
+                        <button class="map-path-btn" data-level="modern">
+                            <span class="path-icon">🚀</span>
+                            <span class="path-name">Modern Age</span>
+                            <span class="path-subtitle">The Age of Innovation</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Popup -->
+            <div id="info-popup" class="hidden">
+                <div class="popup-content">
+                    <button class="close-btn">&times;</button>
+                    <h3 id="popup-title"></h3>
+                    <div id="popup-body"></div>
+                </div>
+            </div>
+
+            <!-- Crafting Interface -->
+            <div id="crafting-screen" class="hidden">
+                <div class="crafting-panel">
+                    <h2>Create Fire</h2>
+                    <div class="crafting-items">
+                        <div class="item-slot" id="slot-stone1">Stones</div>
+                        <div class="item-slot" id="slot-sticks">Sticks</div>
+                        <button id="craft-btn" class="craft-btn">Craft</button>
+                    </div>
+                    <button class="close-craft-btn">Close</button>
+                </div>
+            </div>
+
+            <!-- Cave Painting Canvas -->
+            <div id="cave-painting-screen" class="hidden">
+                <div class="painting-panel">
+                    <h2>Cave Painting</h2>
+                    <canvas id="painting-canvas" width="400" height="300"></canvas>
+                    <button id="finish-painting-btn">Finish</button>
+                    <button class="close-painting-btn">Close</button>
+                </div>
+            </div>
+
+            <!-- Puzzle Interface -->
+            <div id="puzzle-screen" class="hidden">
+                <div class="puzzle-panel">
+                    <h2 id="puzzle-title"></h2>
+                    <div id="puzzle-content"></div>
+                    <input type="text" id="puzzle-answer" placeholder="Enter answer...">
+                    <button id="submit-puzzle-btn">Submit</button>
+                    <button class="close-puzzle-btn">Close</button>
+                </div>
+            </div>
+
+            <!-- Vehicle Assembly -->
+            <div id="vehicle-assembly-screen" class="hidden">
+                <div class="assembly-panel">
+                    <h2>Vehicle Assembly</h2>
+                    <div class="parts-grid">
+                        <div class="part-slot" data-part="engine">Engine Core</div>
+                        <div class="part-slot" data-part="battery">Fusion Battery</div>
+                        <div class="part-slot" data-part="ai">AI Module</div>
+                        <div class="part-slot" data-part="wings">Wings</div>
+                        <div class="part-slot" data-part="chip">Control Chip</div>
+                    </div>
+                    <div class="assembly-area">
+                        <div id="vehicle-preview"></div>
+                    </div>
+                    <button id="assemble-btn" class="assemble-btn">Assemble Vehicle</button>
+                    <button class="close-assembly-btn">Close</button>
+                </div>
+            </div>
+
+            <!-- Level Complete Screen -->
+            <div id="level-complete-screen" class="hidden">
+                <div class="complete-panel">
+                    <h2 id="complete-title"></h2>
+                    <p id="complete-message"></p>
+                    <button id="next-level-btn">Continue</button>
+                    <button id="back-to-map-btn">Back to Map</button>
+                </div>
+            </div>
+
+            <!-- Ending Screen -->
+            <div id="ending-screen" class="hidden">
+                <div class="ending-panel">
+                    <h1>🎉 Congratulations, Explorer!</h1>
+                    <p>You have completed the TimeWalk Museum</p>
+                    <div class="scoreboard">
+                        <h3>Final Score</h3>
+                        <div class="score-item">Artifacts Collected: <span id="final-artifacts">0</span></div>
+                        <div class="score-item">Knowledge Points: <span id="final-knowledge">0</span></div>
+                    </div>
+                    <p class="ending-quote">"History lives not in books, but in the footsteps of those who walk it."</p>
+                    <button id="restart-game-btn">Play Again</button>
+                </div>
+            </div>
+
+            <!-- Game HUD -->
+            <div id="game-hud" class="hidden">
+                <div class="hud-left">
+                    <div class="hud-item">Knowledge Crystals: <span id="crystals-count">0</span>/3</div>
+                    <div class="hud-item">Items Collected: <span id="items-count">0</span></div>
+                </div>
+                <div class="hud-right">
+                    <div class="hud-item">Score: <span id="score-display">0</span></div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div id="instructions" class="hidden">
+                <p>Use WASD or Arrow Keys to move • Click on objects to interact</p>
+            </div>
+
+            <!-- GTA Style UI -->
+            <div id="gta-ui" class="hidden">
+                <div id="crosshair">
+                    <div class="crosshair-line horizontal"></div>
+                    <div class="crosshair-line vertical"></div>
+                </div>
+                <div id="mini-map">
+                    <div class="mini-map-container">
+                        <canvas id="mini-map-canvas" width="200" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <!-- Vite will handle module loading -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
